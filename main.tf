@@ -11,5 +11,12 @@ data "azurerm_netapp_account" "netapp_account_lookup" {
       type         = identity.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

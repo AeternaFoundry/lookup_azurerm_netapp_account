@@ -8,6 +8,8 @@ Optional:
     - identity (block):
         - identity_ids (optional)
         - type (required)
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +18,9 @@ EOT
     identity = optional(object({
       identity_ids = optional(set(string))
       type         = string
+    }))
+    timeouts = optional(object({
+      read = optional(string)
     }))
   }))
   validation {
